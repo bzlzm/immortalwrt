@@ -532,6 +532,20 @@ if [ ! -s /etc/config/network ]; then
 	json_get_keys keys network
 	for key in $keys; do generate_network $key $bridge_name; done
 
+# ==========================================
+# 在这里插入你的 IPv6 接口配置代码：
+# ==========================================
+	uci -q batch <<-EOF
+		delete network.IPV6
+		set network.IPV6='interface'
+		set network.IPV6.proto='dhcpv6'
+		set network.IPV6.device='@lan'
+		set network.IPV6.reqaddress='try'
+		set network.IPV6.reqprefix='auto'
+		set network.IPV6.delegate='0'
+	EOF
+# ==========================================
+
 	json_get_keys keys switch
 	for key in $keys; do generate_switch $key; done
 fi
